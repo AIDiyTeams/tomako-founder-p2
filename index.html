@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Fieldnote Timer — a one-minute reset for field researchers</title>
+<style>
+body{background:#f7f7ef;color:#123c35;font:17px/1.5 system-ui;max-width:620px;margin:9vh auto;padding:0 22px}b{letter-spacing:2px;font-size:13px}h1{font:clamp(38px,6vw,56px)/1.09 Georgia;margin-bottom:14px}output{display:block;font:80px/1.3 monospace;font-variant-numeric:tabular-nums}button{border:1px solid #165343;padding:12px 20px;font:inherit;background:transparent;color:inherit;border-radius:25px;cursor:pointer}button:first-of-type{background:#155541;color:white}footer{border-top:1px solid #bdcbbe;margin:44px 0 10px;padding-top:18px;font-size:14px}
+</style>
+</head>
+<body>
+<b>FIELDNOTE TIMER / PUBLIC DEMO</b>
+<h1>A minute between interviews.</h1>
+<p>Give your field notes a final pass before the next interview. Start a free one-minute countdown right here.</p>
+<output id="clock" role="timer">01:00</output>
+<button id="start">Start timer</button>
+<button id="reset">Reset</button>
+<footer>Interested in team timers? <button id="join">Join the pilot</button>
+<p id="notice" role="status"></p>
+Public integration test. No signups or personal details. This page may send page views and pilot interest clicks to Tomako Test.</footer>
+<script>
+const clock = document.getElementById("clock");
+let interval;
+document.getElementById("start").onclick = () => {
+  clearInterval(interval);
+  const end = Date.now() + 60000;
+  clock.textContent = "01:00";
+  interval = setInterval(() => {
+    const left = Math.ceil((end - Date.now()) / 1000);
+    if (left <= 0) { clearInterval(interval); clock.textContent = "Done"; }
+    else if (left < 60) clock.textContent = "00:" + String(left).padStart(2,"0");
+  }, 250);
+};
+document.getElementById("reset").onclick = () => { clearInterval(interval); clock.textContent = "01:00"; };
+document.getElementById("join").addEventListener("click", () => {
+  document.getElementById("notice").textContent = "Thanks for your interest. This demo does not create an account or enroll you.";
+});
+</script>
+</body>
+</html>
