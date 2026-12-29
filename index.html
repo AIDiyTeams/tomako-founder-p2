@@ -19,7 +19,9 @@ body{background:#f7f7ef;color:#123c35;font:17px/1.5 system-ui;max-width:620px;ma
 <footer>Interested in team timers? <button id="join">Join the pilot</button>
 <p id="notice" role="status"></p>
 Public integration test. No signups or personal details. This page may send page views and pilot interest clicks to Tomako Test.</footer>
-<script>
+<script type="module">
+import { initAnalytics, track } from "./tomako-analytics.js";
+initAnalytics();
 const clock = document.getElementById("clock");
 let interval;
 document.getElementById("start").onclick = () => {
@@ -34,6 +36,7 @@ document.getElementById("start").onclick = () => {
 };
 document.getElementById("reset").onclick = () => { clearInterval(interval); clock.textContent = "01:00"; };
 document.getElementById("join").addEventListener("click", () => {
+  track("signup_clicked", { source: "join_pilot" });
   document.getElementById("notice").textContent = "Thanks for your interest. This demo does not create an account or enroll you.";
 });
 </script>
